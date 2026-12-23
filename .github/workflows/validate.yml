@@ -1,0 +1,24 @@
+name: Validate textbook data
+
+on:
+  push:
+    paths:
+      - 'data/**'
+      - 'scripts/**'
+      - 'package.json'
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate YAML data
+        run: npm run validate
+      - name: Build site data
+        run: npm run build
