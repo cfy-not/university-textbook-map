@@ -1,0 +1,16 @@
+id: xianfa
+title: 中华人民共和国宪法
+edition: 现行有效（2018年修正）
+authors:
+  - 全国人民代表大会
+publisher: 官方文本（国家法律法规数据库）
+year: 2018
+isbn: ""
+course: 宪法学
+tier: 拓展
+category: 法规原文
+summary: 国家根本法，规定国家基本制度、公民基本权利与义务以及国家机构，是宪法学课程的核心文本。
+tip: 官方全文免费，不受著作权保护；重点条文（公民基本权利、国家机构）要熟读并能定位。
+links:
+  - label: 国家法律法规数据库
+    url: https://flk.npc.gov.cn/

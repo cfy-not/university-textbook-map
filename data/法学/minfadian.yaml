@@ -1,0 +1,16 @@
+id: minfadian
+title: 中华人民共和国民法典
+edition: 2020年5月28日通过，2021年1月1日施行
+authors:
+  - 全国人民代表大会
+publisher: 官方文本（国家法律法规数据库）
+year: 2020
+isbn: ""
+course: 民法
+tier: 拓展
+category: 法规原文
+summary: 新中国第一部以「法典」命名的法律，七编共1260条，是民法学学习、考试与实务的根本依据。
+tip: 法律文本不受著作权保护，可直接在国家法律法规数据库免费查阅全文；建议随时对照，不要只背教材。
+links:
+  - label: 国家法律法规数据库
+    url: https://flk.npc.gov.cn/

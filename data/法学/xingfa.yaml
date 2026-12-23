@@ -1,0 +1,16 @@
+id: xingfa
+title: 中华人民共和国刑法
+edition: 现行有效（含历次刑法修正案）
+authors:
+  - 全国人民代表大会
+publisher: 官方文本（国家法律法规数据库）
+year: 1997
+isbn: ""
+course: 刑法
+tier: 拓展
+category: 法规原文
+summary: 刑法典及历次修正案构成的现行刑法文本，规定犯罪与刑罚，是刑法学分论、总论学习的根本依据。
+tip: 官方全文免费，不受著作权保护；务必以国家法律法规数据库的最新有效文本为准，注意修正案对条文的修改。
+links:
+  - label: 国家法律法规数据库
+    url: https://flk.npc.gov.cn/
