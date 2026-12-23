@@ -1,0 +1,15 @@
+{
+  "name": "university-textbook-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "大学教材地图：教材索引 + 开放资源导航 + 原创学习资料（先行上线法学专业）",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-site.mjs",
+    "check": "npm run validate && npm run build"
+  },
+  "dependencies": {
+    "yaml": "^2.6.0"
+  }
+}

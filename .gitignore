@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+*.log
+.tmp/
+
+# 由 scripts/build-site.mjs 生成（CI 部署时自动构建）
+docs/data.js
