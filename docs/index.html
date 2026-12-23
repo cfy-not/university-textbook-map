@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>大学教材地图 · 法学卷</title>
+<meta name="description" content="大学教材地图（法学卷）：按法学类教学质量国家标准 1+10+X 整理法学本科教材、ISBN、适用课程与用法建议，附民法典等官方文本链接。只做索引，不托管盗版电子书。" />
+<style>
+  :root{
+    --bg:#f3ecdf;
+    --bg-deep:#e9dfcc;
+    --card:#fffdf7;
+    --ink:#2a2520;
+    --sub:#6e6357;
+    --faint:#9a8c79;
+    --line:#e3d8c4;
+    --accent:#b03a2b;
+    --accent-dark:#8d2c20;
+    --accent-soft:#f7e3dc;
+    --green:#2e5c4f;
+    --green-soft:#e0ede7;
+    --gold:#94691f;
+    --gold-soft:#f4e8cd;
+    --shadow:0 1px 0 rgba(60,45,20,.04), 0 14px 34px -22px rgba(70,50,20,.45);
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 520px at 82% -8%, #fbf6ec 0%, rgba(251,246,236,0) 62%),
+      linear-gradient(180deg, var(--bg) 0%, #f1e9da 100%);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  a{color:var(--accent-dark)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:54px 0 26px;position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(120,95,55,.10) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+    -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent 70%);
+  }
+  .hero .wrap{position:relative}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12px;letter-spacing:.18em;color:var(--accent);
+    font-weight:600;text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+  h1{
+    font-family:var(--serif);font-weight:900;
+    font-size:clamp(40px,6vw,68px);line-height:1.12;
+    letter-spacing:.02em;margin:16px 0 14px;
+  }
+  h1 .vol{
+    display:inline-block;vertical-align:middle;margin-left:14px;
+    font-size:clamp(14px,1.6vw,18px);font-weight:600;letter-spacing:.2em;
+    color:var(--card);background:var(--accent);
+    padding:6px 12px 6px 15px;border-radius:6px;
+    transform:translateY(-6px);
+  }
+  .lead{font-size:clamp(15px,1.7vw,17.5px);color:var(--sub);max-width:640px;margin:0 0 26px}
+  .lead strong{color:var(--ink)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:760px;margin-bottom:22px}
+  .stat{
+    background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;backdrop-filter:blur(4px);
+  }
+  .stat b{display:block;font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:900}
+  .stat span{font-size:12px;color:var(--sub);letter-spacing:.02em}
+  .stat.accent b{color:var(--accent)}
+  .stat.green b{color:var(--green)}
+
+  .notice{
+    display:inline-flex;align-items:flex-start;gap:8px;
+    font-size:12.5px;color:var(--sub);
+    background:rgba(255,253,247,.7);border:1px dashed var(--line);
+    padding:8px 14px;border-radius:10px;max-width:100%;
+  }
+  .notice svg{flex:none;margin-top:2px}
+
+  /* ---------- sections ---------- */
+  .section{padding:34px 0 0}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .section-head h2{
+    font-family:var(--serif);font-size:26px;font-weight:900;margin:0;letter-spacing:.01em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .section-head h2::before{content:"";width:6px;height:22px;border-radius:3px;background:var(--accent);display:inline-block}
+  .section-head p{margin:0;font-size:13.5px;color:var(--sub)}
+
+  .courses{display:flex;flex-wrap:wrap;gap:8px}
+  .course-chip{
+    appearance:none;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);font-family:inherit;font-size:13.5px;
+    padding:7px 13px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    transition:all .16s ease;box-shadow:0 1px 0 rgba(60,45,20,.04);
+  }
+  .course-chip em{font-style:normal;font-size:11.5px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .course-chip:hover{border-color:#cdbfa6;transform:translateY(-1px)}
+  .course-chip.active{background:var(--ink);border-color:var(--ink);color:#fffdf7}
+  .course-chip.active em{color:rgba(255,253,247,.65)}
+  .course-chip.core{border-color:#d9c6a4}
+  .course-chip.core::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+  .course-chip.core.active::before{background:#9fd3c2}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{
+    display:flex;flex-direction:column;gap:12px;
+    background:rgba(255,253,247,.78);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;margin-bottom:18px;
+    backdrop-filter:blur(4px);
+  }
+  .search{position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--faint)}
+  .search input{
+    width:100%;appearance:none;border:1px solid var(--line);border-radius:11px;
+    background:#fffefb;padding:11px 14px 11px 40px;font-size:14.5px;font-family:inherit;color:var(--ink);
+    outline:none;transition:border-color .15s, box-shadow .15s;
+  }
+  .search input::placeholder{color:var(--faint)}
+  .search input:focus{border-color:#c9a98a;box-shadow:0 0 0 3px rgba(176,58,43,.10)}
+  .filters{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{
+    appearance:none;border:1px solid transparent;background:transparent;color:var(--sub);
+    font-family:inherit;font-size:13px;padding:6px 12px;border-radius:9px;cursor:pointer;
+    transition:all .15s ease;white-space:nowrap;
+  }
+  .tab:hover{background:#f1e8d8;color:var(--ink)}
+  .tab.active{background:var(--accent);color:#fffdf7;border-color:var(--accent);font-weight:600}
+  select{
+    appearance:none;border:1px solid var(--line);border-radius:9px;background:#fffefb;
+    font-family:inherit;font-size:13px;color:var(--ink);padding:7px 30px 7px 12px;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236e6357' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 10px center;
+  }
+  select:focus{outline:none;border-color:#c9a98a}
+
+  /* ---------- grid & cards ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;align-items:stretch}
+  .book{
+    display:flex;flex-direction:column;gap:11px;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:20px 20px 18px;box-shadow:var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;
+  }
+  .book:hover{transform:translateY(-3px);box-shadow:0 1px 0 rgba(60,45,20,.04),0 22px 40px -24px rgba(70,50,20,.5)}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{
+    font-size:11.5px;line-height:1;padding:4px 9px;border-radius:999px;
+    font-weight:600;letter-spacing:.02em;white-space:nowrap;
+  }
+  .badge.tier-1{background:var(--accent-soft);color:var(--accent-dark)}
+  .badge.tier-10{background:var(--green-soft);color:var(--green)}
+  .badge.tier-X{background:var(--gold-soft);color:var(--gold)}
+  .badge.tier-拓展{background:#eee7d8;color:var(--sub)}
+  .badge.cat{background:transparent;border:1px solid var(--line);color:var(--sub);font-weight:500}
+  .badge.course{background:#f1ece0;color:var(--ink);font-weight:500}
+
+  .book h3{
+    font-family:var(--serif);font-size:22px;line-height:1.3;font-weight:900;margin:0;
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  }
+  .book h3 small{font-family:var(--sans);font-size:12.5px;font-weight:500;color:var(--sub);letter-spacing:.01em}
+
+  dl.meta{
+    margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;
+    font-size:13px;line-height:1.55;padding:10px 12px;border-radius:11px;
+    background:#f8f3e8;border:1px solid #efe6d4;
+  }
+  dl.meta dt{color:var(--faint);white-space:nowrap}
+  dl.meta dd{margin:0;color:#463d33;word-break:break-word}
+  dl.meta dd.isbn{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px;letter-spacing:.01em}
+  .copy-btn{
+    appearance:none;border:none;background:none;color:var(--accent-dark);
+    font-family:inherit;font-size:11.5px;cursor:pointer;padding:0 0 0 6px;text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  .copy-btn:hover{color:var(--accent)}
+
+  .summary{margin:0;font-size:14px;line-height:1.82;color:#493f35}
+  .tip{
+    margin-top:auto;
+    font-size:13px;line-height:1.75;color:#5a4a2f;
+    background:#faf3e0;border-left:3px solid #d3a94a;border-radius:0 10px 10px 0;
+    padding:9px 12px;
+  }
+  .tip b{color:var(--gold);font-weight:700;margin-right:6px;letter-spacing:.04em}
+  .book-link{
+    align-self:flex-start;font-size:13px;font-weight:600;color:var(--accent-dark);
+    text-decoration:none;border-bottom:1px solid rgba(176,58,43,.35);padding-bottom:1px;
+  }
+  .book-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+  .empty{
+    text-align:center;color:var(--sub);font-size:14px;padding:48px 16px;
+    border:1px dashed var(--line);border-radius:16px;background:rgba(255,253,247,.5);
+  }
+
+  /* ---------- notes ---------- */
+  .notes{margin-top:40px;display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+  .note-card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
+    box-shadow:var(--shadow);
+  }
+  .note-card h2{font-family:var(--serif);font-size:20px;margin:0 0 10px;font-weight:900}
+  .note-card p{margin:0 0 10px;font-size:13.5px;color:var(--sub);line-height:1.85}
+  .note-card p:last-child{margin-bottom:0}
+  .note-card strong{color:var(--ink)}
+  .note-card ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--sub);line-height:1.9}
+  .note-card li::marker{color:var(--accent)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+    background:var(--ink);color:#fffdf7;text-decoration:none;font-size:13.5px;font-weight:600;
+    padding:10px 16px;border-radius:10px;transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{background:#3b342c;transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-left:8px}
+  .btn.ghost:hover{background:#f1e8d8}
+
+  footer{margin-top:36px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);
+    background:var(--ink);color:#fffdf7;font-size:13px;padding:9px 18px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:all .22s ease;z-index:99;white-space:nowrap;
+    box-shadow:0 12px 30px -12px rgba(0,0,0,.5);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:860px){
+    .notes{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 16px}
+    .hero{padding:38px 0 18px}
+    .grid{grid-template-columns:1fr}
+    .book{padding:18px 16px 16px}
+    h1 .vol{transform:translateY(-3px)}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">University Textbook Map</div>
+    <h1>大学教材地图<span class="vol">法学卷</span></h1>
+    <p class="lead">把法学本科要读的教材、对应的课程和免费的官方文本，整理成一张<strong>能查的地图</strong>。<br />先看教材，再去图书馆或正版渠道。</p>
+    <div class="stats" id="stats"></div>
+    <div class="notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>只收录书目元数据与合法链接，不托管受版权保护的电子书；法律文本依《著作权法》第五条不受保护。</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" aria-labelledby="map-title">
+    <div class="section-head">
+      <h2 id="map-title">1 + 10 + X 课程地图</h2>
+      <p>按《法学类教学质量国家标准（2021年版）》整理 · 点击课程可筛选</p>
+    </div>
+    <div class="courses" id="courses"></div>
+  </section>
+
+  <section class="section" aria-labelledby="shelf-title">
+    <div class="section-head">
+      <h2 id="shelf-title">教材书架</h2>
+      <p id="resultCount"></p>
+    </div>
+    <div class="toolbar">
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" type="search" placeholder="搜书名、作者、ISBN、关键词…" aria-label="搜索教材" autocomplete="off" />
+      </div>
+      <div class="filters">
+        <div class="tabs" id="tierTabs" role="tablist" aria-label="按课程层级筛选"></div>
+        <select id="categorySelect" aria-label="按教材类别筛选"></select>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>没有匹配的教材，换个关键词或筛选条件试试。</div>
+  </section>
+
+  <section class="notes">
+    <div class="note-card">
+      <h2>为什么没有 PDF？</h2>
+      <p>国内大学教材绝大多数仍受著作权保护，打包传播扫描版属于侵权，仓库会被下架。这个项目只做三件事：<strong>把书找全、把信息核准、把合法入口给到</strong>——正版购买渠道、图书馆馆藏、免费的官方文本和公开课。</p>
+      <p>这里每一条书目都核对过 ISBN；你可以拿着 ISBN 去学校图书馆、出版社旗舰店或二手书平台精准找到对应版本，不会买错版次。</p>
+    </div>
+    <div class="note-card">
+      <h2>一起把地图画完</h2>
+      <p>法学卷只是第一卷，证据法、财税法、各校特色课教材还在陆续补充；其他专业（计算机、经济、医学……）欢迎照着同一套格式开卷。</p>
+      <ul>
+        <li>数据源：<code>data/法学/*.yaml</code>，一书一文件</li>
+        <li>提交前跑 <code>npm run validate</code> 校验 ISBN</li>
+        <li>不接受任何电子书文件或扫描件</li>
+      </ul>
+      <p style="margin-top:14px">
+        <a class="btn" id="repoLink" href="https://github.com/cfy-not/university-textbook-map" target="_blank" rel="noopener">去 GitHub 看看</a>
+        <a class="btn ghost" href="https://github.com/cfy-not/university-textbook-map/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">贡献指南</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>大学教材地图 · 法学卷 — 内容采用 CC BY-SA 4.0 许可，代码采用 MIT 许可</span>
+    <span>数据源：data/ 目录 · 仅收录公开书目信息</span>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data.js"></script>
+<script>
+(function () {
+  var DATA = window.TEXTBOOK_DATA || { books: [], courses: [], total: 0 };
+  var books = DATA.books || [];
+
+  var TIER_LABEL = { '1': '1 · 概论', '10': '10 · 必修', 'X': 'X · 选修', '拓展': '拓展' };
+  var TIER_TABS = [
+    ['all', '全部'],
+    ['1', '① 概论'],
+    ['10', '⑩ 必修'],
+    ['X', 'Ⓧ 选修'],
+    ['拓展', '拓展 · 原文']
+  ];
+  var CORE_COURSES = ['法理学','宪法学','中国法制史','刑法','民法','刑事诉讼法','民事诉讼法','行政法与行政诉讼法','国际法','法律职业伦理'];
+  var state = { q: '', tier: 'all', category: 'all', course: 'all' };
+
+  function $(sel) { return document.querySelector(sel); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function isbnList(b) {
+    var m = String(b.isbn || '').match(/97[89][\d-]{10,17}/g) || [];
+    return m.map(function (x) { return x.replace(/[^\d]/g, ''); }).filter(function (x) { return x.length === 13; });
+  }
+
+  /* ---------- stats ---------- */
+  function renderStats() {
+    var isbnCount = 0;
+    books.forEach(function (b) { isbnCount += isbnList(b).length; });
+    var coreCount = books.filter(function (b) { return b.tier === '1' || b.tier === '10'; }).length;
+    var html =
+      '<div class="stat accent"><b>' + books.length + '</b><span>本教材与文本</span></div>' +
+      '<div class="stat green"><b>' + (DATA.courses || []).length + '</b><span>门法学课程</span></div>' +
+      '<div class="stat"><b>' + isbnCount + '</b><span>个 ISBN 逐一核对</span></div>' +
+      '<div class="stat"><b>0</b><span>份盗版电子书</span></div>';
+    $('#stats').innerHTML = html;
+    $('#resultCount').textContent = '共 ' + books.length + ' 本，其中核心课 ' + coreCount + ' 本';
+  }
+
+  /* ---------- course chips ---------- */
+  function renderCourses() {
+    var counts = {};
+    books.forEach(function (b) { counts[b.course] = (counts[b.course] || 0) + 1; });
+    var html = '<button class="course-chip' + (state.course === 'all' ? ' active' : '') + '" data-course="all">全部课程 <em>' + books.length + '</em></button>';
+    (DATA.courses || []).forEach(function (c) {
+      var core = CORE_COURSES.indexOf(c) !== -1;
+      html += '<button class="course-chip' + (core ? ' core' : '') + (state.course === c ? ' active' : '') + '" data-course="' + esc(c) + '">' + esc(c) + ' <em>' + (counts[c] || 0) + '</em></button>';
+    });
+    $('#courses').innerHTML = html;
+  }
+
+  /* ---------- tier tabs & category ---------- */
+  function renderTabs() {
+    var html = '';
+    TIER_TABS.forEach(function (t) {
+      html += '<button class="tab' + (state.tier === t[0] ? ' active' : '') + '" role="tab" aria-selected="' + (state.tier === t[0]) + '" data-tier="' + t[0] + '">' + t[1] + '</button>';
+    });
+    $('#tierTabs').innerHTML = html;
+
+    var cats = [];
+    books.forEach(function (b) { if (b.category && cats.indexOf(b.category) === -1) cats.push(b.category); });
+    var sel = $('#categorySelect');
+    var opts = '<option value="all">全部类别</option>';
+    cats.forEach(function (c) { opts += '<option value="' + esc(c) + '">' + esc(c) + '</option>'; });
+    sel.innerHTML = opts;
+    sel.value = state.category;
+  }
+
+  /* ---------- grid ---------- */
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return books.filter(function (b) {
+      if (state.tier !== 'all' && b.tier !== state.tier) return false;
+      if (state.category !== 'all' && b.category !== state.category) return false;
+      if (state.course !== 'all' && b.course !== state.course) return false;
+      if (q) {
+        var hay = [b.title, b.edition, (b.authors || []).join(' '), b.publisher, b.year, b.isbn, b.course, b.category, b.summary, b.tip].join(' ').toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  function cardHtml(b) {
+    var tierText = TIER_LABEL[b.tier] || b.tier;
+    var ids = isbnList(b);
+    var isbnDisplay = b.isbn ? esc(b.isbn) : '—（官方文本）';
+    var copyBtn = ids.length
+      ? '<button class="copy-btn" data-copy="' + ids[0] + '" title="复制第一个 ISBN">复制</button>'
+      : '';
+    var links = (b.links || []).map(function (l) {
+      return '<a class="book-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label || '相关链接') + ' ↗</a>';
+    }).join('');
+
+    return '' +
+      '<article class="book">' +
+        '<div class="badges">' +
+          '<span class="badge tier-' + esc(b.tier) + '">' + esc(tierText) + '</span>' +
+          '<span class="badge cat">' + esc(b.category) + '</span>' +
+          (b.course ? '<span class="badge course">' + esc(b.course) + '</span>' : '') +
+        '</div>' +
+        '<h3>' + esc(b.title) + (b.edition ? '<small>' + esc(b.edition) + '</small>' : '') + '</h3>' +
+        '<dl class="meta">' +
+          '<dt>作者</dt><dd>' + esc((b.authors || []).join('、')) + '</dd>' +
+          '<dt>出版</dt><dd>' + esc(b.publisher) + ' · ' + esc(b.year) + '</dd>' +
+          '<dt>ISBN</dt><dd class="isbn">' + isbnDisplay + copyBtn + '</dd>' +
+        '</dl>' +
+        '<p class="summary">' + esc(b.summary) + '</p>' +
+        (b.tip ? '<div class="tip"><b>怎么用</b>' + esc(b.tip) + '</div>' : '') +
+        links +
+      '</article>';
+  }
+
+  function renderGrid() {
+    var list = filtered();
+    var grid = $('#grid');
+    if (!list.length) {
+      grid.innerHTML = '';
+      $('#empty').hidden = false;
+    } else {
+      $('#empty').hidden = true;
+      grid.innerHTML = list.map(cardHtml).join('');
+    }
+    var extra = [];
+    if (state.course !== 'all') extra.push('课程「' + state.course + '」');
+    if (state.tier !== 'all') extra.push('层级「' + (TIER_LABEL[state.tier] || state.tier) + '」');
+    if (state.category !== 'all') extra.push('类别「' + state.category + '」');
+    if (state.q.trim()) extra.push('关键词「' + state.q.trim() + '」');
+    $('#resultCount').textContent = '共 ' + books.length + ' 本 · 当前显示 ' + list.length + ' 本' + (extra.length ? ' · ' + extra.join(' / ') : '');
+  }
+
+  /* ---------- events ---------- */
+  $('#search').addEventListener('input', function (e) {
+    state.q = e.target.value;
+    renderGrid();
+  });
+  $('#tierTabs').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-tier]');
+    if (!btn) return;
+    state.tier = btn.getAttribute('data-tier');
+    renderTabs();
+    renderGrid();
+  });
+  $('#categorySelect').addEventListener('change', function (e) {
+    state.category = e.target.value;
+    renderGrid();
+  });
+  $('#courses').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-course]');
+    if (!btn) return;
+    var c = btn.getAttribute('data-course');
+    state.course = state.course === c ? 'all' : c;
+    renderCourses();
+    renderGrid();
+  });
+  $('#grid').addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy]');
+    if (!btn) return;
+    copyText(btn.getAttribute('data-copy')).then(function (ok) {
+      toast(ok ? '已复制 ISBN：' + btn.getAttribute('data-copy') : '复制失败，请长按手动复制');
+    });
+  });
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1800);
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) {}
+    ta.remove();
+    return ok;
+  }
+
+  /* ---------- init ---------- */
+  renderStats();
+  renderCourses();
+  renderTabs();
+  renderGrid();
+})();
+</script>
+</body>
+</html>
